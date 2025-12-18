@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お風呂設定ガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- PWA用の設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="お風呂ガイド">
+    
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.25rem center;
+            background-size: 1.5em;
+        }
+        .reset-btn {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md bg-white rounded-[2rem] shadow-xl overflow-hidden flex flex-col min-h-[500px]">
+        <!-- ヘッダー -->
+        <div class="bg-indigo-600 p-8 text-white text-center">
+            <h1 class="text-2xl font-bold tracking-wider">お風呂設定ガイド</h1>
+            <p class="text-sm opacity-80 mt-2">最適な入浴時間を確認しましょう</p>
+        </div>
+
+        <div class="p-8 space-y-8 flex-grow">
+            <!-- 温度選択 -->
+            <div>
+                <label for="temp-select" class="block text-base font-bold text-gray-700 mb-3 ml-1">温度 (℃)</label>
+                <select id="temp-select" class="custom-select w-full p-5 text-xl border-2 border-gray-200 rounded-2xl focus:border-indigo-500 focus:outline-none transition-all shadow-sm bg-white">
+                    <option value="" disabled selected>選択してください</option>
+                    <option value="41">41 ℃</option>
+                    <option value="40">40 ℃</option>
+                    <option value="39">39 ℃</option>
+                    <option value="38">38 ℃</option>
+                    <option value="37">37 ℃</option>
+                    <option value="36">36 ℃</option>
+                    <option value="35">35 ℃</option>
+                    <option value="34">34 ℃</option>
+                    <option value="33">33 ℃</option>
+                    <option value="32">32 ℃</option>
+                    <option value="31">31 ℃</option>
+                    <option value="30">30 ℃</option>
+                    <option value="29">29 ℃</option>
+                    <option value="28">28 ℃</option>
+                    <option value="27">27 ℃</option>
+                    <option value="26">26 ℃</option>
+                    <option value="25">25 ℃</option>
+                    <option value="24">24 ℃</option>
+                    <option value="23">23 ℃</option>
+                    <option value="22">22 ℃</option>
+                    <option value="21">21 ℃</option>
+                    <option value="20">20 ℃</option>
+                    <option value="19">19 ℃</option>
+                    <option value="18">18 ℃</option>
+                    <option value="17">17 ℃</option>
+                    <option value="16">16 ℃</option>
+                    <option value="15">15 ℃</option>
+                    <option value="14">14 ℃</option>
+                    <option value="13">13 ℃</option>
+                    <option value="12">12 ℃</option>
+                    <option value="11">11 ℃</option>
+                    <option value="10">10 ℃</option>
+                    <option value="9">9 ℃</option>
+                </select>
+            </div>
+
+            <!-- 結果表示エリア -->
+            <div id="result-card" class="hidden animate-in fade-in zoom-in-95 duration-300">
+                <div class="bg-indigo-50 border-2 border-indigo-100 rounded-[1.5rem] p-8 text-center shadow-inner">
+                    <span class="text-indigo-600 text-sm font-bold uppercase tracking-widest">推奨される入浴時間</span>
+                    <div id="time-display" class="text-5xl font-black text-gray-800 mt-3">--</div>
+                </div>
+            </div>
+
+            <!-- デフォルトメッセージ -->
+            <div id="placeholder-msg" class="text-center py-12">
+                <div class="inline-block p-4 rounded-full bg-gray-50 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin='round' stroke-width='2' d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
+                    </svg>
+                </div>
+                <p class="text-gray-400 font-medium">温度を選択すると<br>時間が表示されます</p>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <div class="p-6 bg-gray-50 border-t border-gray-100">
+            <button onclick="resetApp()" class="reset-btn w-full py-4 px-6 bg-white border-2 border-gray-200 text-gray-600 rounded-2xl font-bold text-lg active:bg-gray-100 active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                リセットする
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // データ
+        const dataMap = {
+            "41": "9分", "40": "10分", "39": "10分", "38": "11分", "37": "11分",
+            "36": "12分", "35": "12分", "34": "13分", "33": "13分", "32": "14分",
+            "31": "14分", "30": "16分", "29": "17分", "28": "18分", "27": "19分",
+            "26": "20分", "25": "22分", "24": "23分", "23": "24分", "22": "25分",
+            "21": "26分", "20": "27分", "19": "28分", "18": "29分", "17": "30分",
+            "16": "31分", "15": "32分", "14": "33分", "13": "35分", "12": "36分",
+            "11": "37分", "10": "38分", "9": "39分"
+        };
+
+        const tempSelect = document.getElementById('temp-select');
+        const resultCard = document.getElementById('result-card');
+        const placeholderMsg = document.getElementById('placeholder-msg');
+        const timeDisplay = document.getElementById('time-display');
+
+        tempSelect.addEventListener('change', (e) => {
+            const time = dataMap[e.target.value];
+            if (time) {
+                timeDisplay.innerText = time;
+                resultCard.classList.remove('hidden');
+                placeholderMsg.classList.add('hidden');
+                resultCard.style.animation = 'none';
+                resultCard.offsetHeight; 
+                resultCard.style.animation = null;
+            }
+        });
+
+        function resetApp() {
+            tempSelect.value = "";
+            resultCard.classList.add('hidden');
+            placeholderMsg.classList.remove('hidden');
+        }
+
+        // オフライン対応用の Service Worker 登録スクリプト
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'okuro-cache-v1';
+                    const urlsToCache = [window.location.href];
+                    self.addEventListener('install', (event) => {
+                        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        event.respondWith(caches.match(event.request).then((response) => response || fetch(event.request)));
+                    });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
